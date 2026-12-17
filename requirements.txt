@@ -1,0 +1,9 @@
+# Bibliotecas do projeto RouteMind Analytics
+# Instalação: pip install -r requirements.txt
+pandas>=2.2
+numpy>=2.0
+faker>=30.0
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+ipykernel>=6.29

@@ -1,0 +1,151 @@
+﻿id_produto;descricao;categoria;peso_unit_kg;volume_unit_m3;valor_unit
+1;Alimentos — item 001;Alimentos;19.57;0.0247;260.41
+2;Bebidas — item 002;Bebidas;14.37;0.0119;146.71
+3;Higiene e limpeza — item 003;Higiene e limpeza;11.66;0.0325;43.06
+4;Medicamentos — item 004;Medicamentos;2.36;0.0087;1393.81
+5;Materiais de construção — item 005;Materiais de construção;33.97;0.0676;277.18
+6;Eletrônicos — item 006;Eletrônicos;7.59;0.1708;506.32
+7;Utilidades domésticas — item 007;Utilidades domésticas;12.59;0.0984;613.73
+8;Alimentos — item 008;Alimentos;9.51;0.0487;270.07
+9;Bebidas — item 009;Bebidas;15.34;0.0139;78.01
+10;Higiene e limpeza — item 010;Higiene e limpeza;1.61;0.0104;142.95
+11;Medicamentos — item 011;Medicamentos;3.77;0.0194;522.45
+12;Materiais de construção — item 012;Materiais de construção;21.67;0.0429;129.89
+13;Eletrônicos — item 013;Eletrônicos;4.77;0.148;1289.16
+14;Utilidades domésticas — item 014;Utilidades domésticas;10.38;0.0712;671.16
+15;Alimentos — item 015;Alimentos;17.81;0.0191;253.03
+16;Bebidas — item 016;Bebidas;15.66;0.0177;53.92
+17;Higiene e limpeza — item 017;Higiene e limpeza;10.55;0.0099;55.98
+18;Medicamentos — item 018;Medicamentos;0.24;0.0162;1014.03
+19;Materiais de construção — item 019;Materiais de construção;36.73;0.0647;286.17
+20;Eletrônicos — item 020;Eletrônicos;17.49;0.0505;749.74
+21;Utilidades domésticas — item 021;Utilidades domésticas;10.36;0.076;465.23
+22;Alimentos — item 022;Alimentos;19.36;0.0336;175.0
+23;Bebidas — item 023;Bebidas;12.71;0.0161;19.16
+24;Higiene e limpeza — item 024;Higiene e limpeza;7.11;0.0125;93.54
+25;Medicamentos — item 025;Medicamentos;4.3;0.0062;134.54
+26;Materiais de construção — item 026;Materiais de construção;17.66;0.0306;403.91
+27;Eletrônicos — item 027;Eletrônicos;17.15;0.2373;3388.7
+28;Utilidades domésticas — item 028;Utilidades domésticas;6.69;0.124;158.57
+29;Alimentos — item 029;Alimentos;1.55;0.0091;222.26
+30;Bebidas — item 030;Bebidas;11.54;0.0132;82.64
+31;Higiene e limpeza — item 031;Higiene e limpeza;3.13;0.0294;100.31
+32;Medicamentos — item 032;Medicamentos;2.03;0.0074;963.91
+33;Materiais de construção — item 033;Materiais de construção;21.28;0.0161;88.44
+34;Eletrônicos — item 034;Eletrônicos;28.9;0.2735;3558.59
+35;Utilidades domésticas — item 035;Utilidades domésticas;4.72;0.1457;629.64
+36;Alimentos — item 036;Alimentos;18.21;0.0252;96.23
+37;Bebidas — item 037;Bebidas;7.16;0.0281;76.53
+38;Higiene e limpeza — item 038;Higiene e limpeza;3.83;0.0157;124.26
+39;Medicamentos — item 039;Medicamentos;1.05;0.0174;1149.85
+40;Materiais de construção — item 040;Materiais de construção;37.38;0.0402;383.84
+41;Eletrônicos — item 041;Eletrônicos;17.94;0.1985;605.33
+42;Utilidades domésticas — item 042;Utilidades domésticas;6.82;0.0158;410.37
+43;Alimentos — item 043;Alimentos;8.92;0.0115;48.95
+44;Bebidas — item 044;Bebidas;13.05;0.0134;139.89
+45;Higiene e limpeza — item 045;Higiene e limpeza;9.13;0.0171;126.36
+46;Medicamentos — item 046;Medicamentos;0.31;0.0193;749.34
+47;Materiais de construção — item 047;Materiais de construção;40.22;0.0158;302.26
+48;Eletrônicos — item 048;Eletrônicos;15.23;0.282;2944.29
+49;Utilidades domésticas — item 049;Utilidades domésticas;7.63;0.0474;285.31
+50;Alimentos — item 050;Alimentos;13.5;0.0248;26.05
+51;Bebidas — item 051;Bebidas;15.92;0.0279;33.93
+52;Higiene e limpeza — item 052;Higiene e limpeza;8.76;0.0088;141.0
+53;Medicamentos — item 053;Medicamentos;1.55;0.0139;1104.14
+54;Materiais de construção — item 054;Materiais de construção;39.59;0.0175;551.29
+55;Eletrônicos — item 055;Eletrônicos;7.68;0.0208;2863.29
+56;Utilidades domésticas — item 056;Utilidades domésticas;6.19;0.1262;652.35
+57;Alimentos — item 057;Alimentos;8.61;0.0479;101.46
+58;Bebidas — item 058;Bebidas;12.18;0.0151;141.37
+59;Higiene e limpeza — item 059;Higiene e limpeza;3.3;0.0066;98.32
+60;Medicamentos — item 060;Medicamentos;4.96;0.0181;1135.48
+61;Materiais de construção — item 061;Materiais de construção;45.09;0.0725;320.94
+62;Eletrônicos — item 062;Eletrônicos;10.16;0.2339;3375.97
+63;Utilidades domésticas — item 063;Utilidades domésticas;6.23;0.0232;605.03
+64;Alimentos — item 064;Alimentos;7.3;0.0472;87.47
+65;Bebidas — item 065;Bebidas;7.47;0.0266;35.69
+66;Higiene e limpeza — item 066;Higiene e limpeza;3.51;0.026;177.42
+67;Medicamentos — item 067;Medicamentos;1.14;0.0076;1177.24
+68;Materiais de construção — item 068;Materiais de construção;48.73;0.0451;103.46
+69;Eletrônicos — item 069;Eletrônicos;1.4;0.0766;832.75
+70;Utilidades domésticas — item 070;Utilidades domésticas;10.49;0.0271;419.87
+71;Alimentos — item 071;Alimentos;17.66;0.0312;75.94
+72;Bebidas — item 072;Bebidas;15.65;0.0243;114.76
+73;Higiene e limpeza — item 073;Higiene e limpeza;2.83;0.0093;186.96
+74;Medicamentos — item 074;Medicamentos;2.11;0.0074;758.45
+75;Materiais de construção — item 075;Materiais de construção;34.83;0.0769;186.14
+76;Eletrônicos — item 076;Eletrônicos;27.82;0.0172;2864.95
+77;Utilidades domésticas — item 077;Utilidades domésticas;9.88;0.0248;138.06
+78;Alimentos — item 078;Alimentos;11.06;0.0485;186.89
+79;Bebidas — item 079;Bebidas;17.2;0.0261;78.1
+80;Higiene e limpeza — item 080;Higiene e limpeza;11.99;0.0056;39.65
+81;Medicamentos — item 081;Medicamentos;4.18;0.0163;387.33
+82;Materiais de construção — item 082;Materiais de construção;28.88;0.0524;523.29
+83;Eletrônicos — item 083;Eletrônicos;18.49;0.1296;1996.08
+84;Utilidades domésticas — item 084;Utilidades domésticas;6.96;0.1013;697.97
+85;Alimentos — item 085;Alimentos;11.89;0.0162;86.27
+86;Bebidas — item 086;Bebidas;14.95;0.0263;29.21
+87;Higiene e limpeza — item 087;Higiene e limpeza;1.93;0.0258;46.31
+88;Medicamentos — item 088;Medicamentos;4.16;0.0076;258.61
+89;Materiais de construção — item 089;Materiais de construção;46.44;0.0216;185.14
+90;Eletrônicos — item 090;Eletrônicos;5.45;0.0435;301.51
+91;Utilidades domésticas — item 091;Utilidades domésticas;1.78;0.0344;71.1
+92;Alimentos — item 092;Alimentos;15.19;0.0356;130.22
+93;Bebidas — item 093;Bebidas;9.82;0.0201;133.13
+94;Higiene e limpeza — item 094;Higiene e limpeza;12.92;0.0065;52.67
+95;Medicamentos — item 095;Medicamentos;1.34;0.0065;878.29
+96;Materiais de construção — item 096;Materiais de construção;23.73;0.0134;236.7
+97;Eletrônicos — item 097;Eletrônicos;16.19;0.0395;4200.6
+98;Utilidades domésticas — item 098;Utilidades domésticas;1.73;0.1395;106.32
+99;Alimentos — item 099;Alimentos;21.25;0.0456;294.28
+100;Bebidas — item 100;Bebidas;15.62;0.0256;101.74
+101;Higiene e limpeza — item 101;Higiene e limpeza;11.91;0.0097;116.49
+102;Medicamentos — item 102;Medicamentos;2.67;0.0174;721.06
+103;Materiais de construção — item 103;Materiais de construção;22.33;0.0548;174.55
+104;Eletrônicos — item 104;Eletrônicos;5.05;0.1486;2201.07
+105;Utilidades domésticas — item 105;Utilidades domésticas;4.26;0.0615;312.12
+106;Alimentos — item 106;Alimentos;8.86;0.0221;212.01
+107;Bebidas — item 107;Bebidas;9.56;0.029;138.71
+108;Higiene e limpeza — item 108;Higiene e limpeza;7.73;0.0165;116.38
+109;Medicamentos — item 109;Medicamentos;4.27;0.0137;1216.37
+110;Materiais de construção — item 110;Materiais de construção;28.97;0.0543;187.13
+111;Eletrônicos — item 111;Eletrônicos;22.31;0.0687;3535.03
+112;Utilidades domésticas — item 112;Utilidades domésticas;13.05;0.0285;503.07
+113;Alimentos — item 113;Alimentos;3.28;0.0377;43.66
+114;Bebidas — item 114;Bebidas;17.23;0.0127;144.45
+115;Higiene e limpeza — item 115;Higiene e limpeza;12.21;0.0258;160.87
+116;Medicamentos — item 116;Medicamentos;4.02;0.019;417.41
+117;Materiais de construção — item 117;Materiais de construção;31.55;0.0167;377.38
+118;Eletrônicos — item 118;Eletrônicos;5.97;0.1738;2947.67
+119;Utilidades domésticas — item 119;Utilidades domésticas;7.52;0.0832;618.22
+120;Alimentos — item 120;Alimentos;20.18;0.0271;187.89
+121;Bebidas — item 121;Bebidas;17.17;0.0124;30.81
+122;Higiene e limpeza — item 122;Higiene e limpeza;2.23;0.028;95.35
+123;Medicamentos — item 123;Medicamentos;3.92;0.0141;533.77
+124;Materiais de construção — item 124;Materiais de construção;45.43;0.0634;176.91
+125;Eletrônicos — item 125;Eletrônicos;11.56;0.1012;956.54
+126;Utilidades domésticas — item 126;Utilidades domésticas;3.07;0.1411;367.19
+127;Alimentos — item 127;Alimentos;10.2;0.0378;174.84
+128;Bebidas — item 128;Bebidas;17.23;0.0256;79.71
+129;Higiene e limpeza — item 129;Higiene e limpeza;6.27;0.0395;149.2
+130;Medicamentos — item 130;Medicamentos;4.77;0.0041;1283.27
+131;Materiais de construção — item 131;Materiais de construção;33.67;0.0185;361.19
+132;Eletrônicos — item 132;Eletrônicos;20.9;0.0136;2380.73
+133;Utilidades domésticas — item 133;Utilidades domésticas;12.56;0.0514;383.08
+134;Alimentos — item 134;Alimentos;11.62;0.0186;277.16
+135;Bebidas — item 135;Bebidas;15.38;0.0122;149.6
+136;Higiene e limpeza — item 136;Higiene e limpeza;13.31;0.0149;170.64
+137;Medicamentos — item 137;Medicamentos;0.71;0.02;1015.24
+138;Materiais de construção — item 138;Materiais de construção;34.26;0.0163;540.28
+139;Eletrônicos — item 139;Eletrônicos;1.84;0.0798;886.51
+140;Utilidades domésticas — item 140;Utilidades domésticas;11.87;0.0377;731.19
+141;Alimentos — item 141;Alimentos;16.75;0.0066;21.52
+142;Bebidas — item 142;Bebidas;6.62;0.0221;123.2
+143;Higiene e limpeza — item 143;Higiene e limpeza;4.34;0.0347;30.3
+144;Medicamentos — item 144;Medicamentos;4.04;0.0187;1169.56
+145;Materiais de construção — item 145;Materiais de construção;36.42;0.0687;43.29
+146;Eletrônicos — item 146;Eletrônicos;6.85;0.0462;2621.75
+147;Utilidades domésticas — item 147;Utilidades domésticas;11.43;0.0982;685.37
+148;Alimentos — item 148;Alimentos;4.73;0.0381;74.05
+149;Bebidas — item 149;Bebidas;9.25;0.0242;147.33
+150;Higiene e limpeza — item 150;Higiene e limpeza;9.56;0.0069;130.94

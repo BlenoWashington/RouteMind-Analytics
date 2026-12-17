@@ -98,7 +98,7 @@ Empresas que recebem as entregas (B2B).
 |---|---|---|---|
 | id_cliente | inteiro | PK | Identificador do cliente |
 | nome_fantasia | texto | | Nome fictício |
-| segmento | texto | | Varejo alimentar, farmácia, materiais de construção, e-commerce |
+| segmento | texto | | Varejo alimentar, farmácia, materiais de construção, e-commerce (ou "Não informado") |
 | cidade | texto | | Cidade de entrega |
 | uf | texto (2) | | Estado |
 | id_regiao | inteiro | FK → regioes | Região de entrega |
@@ -202,6 +202,7 @@ Cada saída de um veículo do CD (rota). Uma viagem faz várias entregas.
 | retorno_realizado | data/hora | | Horário real de retorno ao CD |
 | km_previsto | decimal | | Distância planejada da rota |
 | km_realizado | decimal | | Distância percorrida de fato |
+| km_estimado | booleano | | TRUE quando o km faltava no sistema e foi estimado na limpeza |
 | tempo_estimado_min | inteiro | | Tempo de rota estimado no planejamento |
 
 ### 4.4 `entregas`
@@ -239,6 +240,7 @@ Custos **variáveis**, ligados a cada viagem.
 | id_viagem | inteiro | FK → viagens | Viagem que gerou o custo |
 | tipo_custo | texto | | Combustível, pedágio, diária, manutenção, pneus |
 | valor | decimal | | Valor em R$ |
+| valor_estimado | booleano | | TRUE quando o valor faltava no sistema e foi estimado na limpeza |
 
 ### 4.7 `custos_fixos_veiculo`
 Custos **fixos** mensais de cada veículo (existem mesmo com o veículo parado).

@@ -1,0 +1,8 @@
+﻿id_regiao;nome_regiao;uf;tipo_area
+1;Grande São Paulo;SP;Metropolitana
+2;Interior de SP;SP;Interior
+3;Minas Gerais;MG;Interior
+4;Rio de Janeiro;RJ;Metropolitana
+5;Paraná;PR;Metropolitana
+6;Santa Catarina;SC;Interior
+7;Centro-Oeste;GO;Interior

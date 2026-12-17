@@ -1,0 +1,11 @@
+﻿tabela;tratamento;linhas
+clientes;linhas duplicadas removidas;5
+clientes;cidades padronizadas;16
+clientes;segmento vazio → 'Não informado';5
+entregas;linhas duplicadas removidas;192
+entregas;chegada vazia mantida (status 'Não entregue');477
+viagens;km_realizado 10x maior corrigido (÷10);26
+viagens;km vazio estimado (previsto × 1.040) e sinalizado;88
+custos_viagem;valor em texto 'R$' convertido para número;385
+custos_viagem;valor 100x maior corrigido (÷100);76
+custos_viagem;valor vazio estimado (valor típico) e sinalizado;193
