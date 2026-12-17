@@ -7,3 +7,6 @@ sqlalchemy>=2.0
 psycopg[binary]>=3.2
 python-dotenv>=1.0
 ipykernel>=6.29
+matplotlib>=3.9
+seaborn>=0.13
+scipy>=1.13
