@@ -1,0 +1,61 @@
+{
+  "modelo_escolhido": "Regressão Logística",
+  "resultados": {
+    "Regressão Logística": {
+      "melhores_parametros": {
+        "C": 0.1
+      },
+      "roc_auc_validacao_cruzada": 0.8861013813846104,
+      "roc_auc_treino": 0.890064059757793,
+      "acuracia": 0.8185158501440922,
+      "precisao": 0.5727587700303162,
+      "recall": 0.8288937637104355,
+      "f1": 0.6774234857216033,
+      "roc_auc": 0.8988794292020027,
+      "matriz_confusao": {
+        "verdadeiro_negativo": 8716,
+        "falso_positivo": 1973,
+        "falso_negativo": 546,
+        "verdadeiro_positivo": 2645
+      }
+    },
+    "Árvore de Decisão": {
+      "melhores_parametros": {
+        "max_depth": 8,
+        "min_samples_leaf": 50
+      },
+      "roc_auc_validacao_cruzada": 0.8598712935984616,
+      "roc_auc_treino": 0.90100460727974,
+      "acuracia": 0.812536023054755,
+      "precisao": 0.562806568564726,
+      "recall": 0.8270134753995613,
+      "f1": 0.6697969543147209,
+      "roc_auc": 0.8879141298063871,
+      "matriz_confusao": {
+        "verdadeiro_negativo": 8639,
+        "falso_positivo": 2050,
+        "falso_negativo": 552,
+        "verdadeiro_positivo": 2639
+      }
+    },
+    "Random Forest": {
+      "melhores_parametros": {
+        "max_depth": 12,
+        "min_samples_leaf": 20
+      },
+      "roc_auc_validacao_cruzada": 0.8798067789471669,
+      "roc_auc_treino": 0.9316192343047409,
+      "acuracia": 0.8247838616714698,
+      "precisao": 0.5839044881715676,
+      "recall": 0.8276402381698527,
+      "f1": 0.6847290640394089,
+      "roc_auc": 0.9021409234662495,
+      "matriz_confusao": {
+        "verdadeiro_negativo": 8807,
+        "falso_positivo": 1882,
+        "falso_negativo": 550,
+        "verdadeiro_positivo": 2641
+      }
+    }
+  }
+}
