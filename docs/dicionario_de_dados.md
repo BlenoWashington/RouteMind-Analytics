@@ -9,6 +9,8 @@ Este documento descreve cada tabela do banco de dados, suas colunas e como as ta
 
 ## 1. Visão geral do modelo
 
+**Período simulado:** 01/12/2024 a 30/11/2026 (24 meses completos).
+
 O modelo segue o formato **estrela** (*star schema*):
 
 - **Tabelas dimensão** (cadastros): descrevem *quem*, *o quê* e *onde*.
@@ -224,7 +226,7 @@ Problemas registrados durante a operação.
 |---|---|---|---|
 | id_ocorrencia | inteiro | PK | Identificador da ocorrência |
 | id_entrega | inteiro | FK → entregas | Entrega afetada |
-| tipo_ocorrencia | texto | | Cliente ausente, avaria, endereço incorreto, trânsito, quebra do veículo, recusa |
+| tipo_ocorrencia | texto | | Fora da janela de recebimento, trânsito, avaria, cliente ausente, recusa, endereço incorreto, quebra do veículo |
 | data_hora | data/hora | | Quando ocorreu |
 | descricao | texto | | Detalhe registrado |
 
