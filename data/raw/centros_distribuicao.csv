@@ -1,0 +1,4 @@
+﻿id_cd;nome_cd;cidade;uf;id_regiao;capacidade_pallets
+1;CD Cajamar;Cajamar;SP;1;12000
+2;CD Contagem;Contagem;MG;3;7000
+3;CD São José dos Pinhais;São José dos Pinhais;PR;5;6000
