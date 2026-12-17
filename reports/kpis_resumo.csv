@@ -1,0 +1,11 @@
+﻿kpi;indicador;valor;unidade
+01;OTIF;76.15;%
+02;OTD;77.73;%
+03;Lead time médio;90.58;horas
+04;Custo por entrega;490.51;R$
+05;Custo por km;2.95;R$/km
+06;Taxa de entregas atrasadas;22.27;%
+07;Taxa de ocorrências;16.5;%
+09;Taxa de ocupação dos veículos;60.23;%
+13;Tempo médio de entrega (transporte);17.76;horas
+14;Índice de entregas com sucesso;95.96;%
