@@ -40,12 +40,12 @@
 39;Souza;Varejo alimentar;São José dos Campos;SP;2;08:00;17:00;2019-01-23
 40;Pacheco;Varejo alimentar;Betim;MG;3;07:00;14:00;2023-06-25
 41;Fonseca;E-commerce;Montes Claros;MG;3;07:00;14:00;2019-02-16
-42;Carvalho Moraes - ME;Varejo alimentar;São José dos Campos;SP;2;13:00;18:00;2019-11-14
+42;Carvalho Moraes - ME;Varejo alimentar;Sao Jose dos Campos;SP;2;13:00;18:00;2019-11-14
 43;Sá S/A;Varejo alimentar;Betim;MG;3;07:00;14:00;2020-07-18
 44;Cassiano e Filhos;Farmácia;Itajaí;SC;6;08:00;17:00;2018-12-25
 45;Vieira Rodrigues - ME;Varejo alimentar;Santo André;SP;1;08:00;17:00;2019-09-16
 46;Gomes - ME;Varejo alimentar;Nova Iguaçu;RJ;4;13:00;18:00;2023-05-20
-47;Moura;Varejo alimentar;Itajaí;SC;6;06:00;12:00;2018-12-28
+47;Moura;Varejo alimentar;  Itajaí ;SC;6;06:00;12:00;2018-12-28
 48;Novaes;E-commerce;São José dos Campos;SP;2;07:00;14:00;2023-10-23
 49;Rodrigues e Filhos;Varejo alimentar;Ribeirão Preto;SP;2;13:00;18:00;2022-05-10
 50;Rodrigues - EI;Varejo alimentar;Santo André;SP;1;13:00;18:00;2024-07-21
@@ -62,7 +62,7 @@
 61;Fonseca Ltda.;Varejo alimentar;Nova Iguaçu;RJ;4;08:00;17:00;2024-01-20
 62;Araújo da Costa - EI;Varejo alimentar;São Gonçalo;RJ;4;06:00;12:00;2023-03-05
 63;Barros e Filhos;Varejo alimentar;Santo André;SP;1;13:00;18:00;2024-10-24
-64;Azevedo;E-commerce;Uberlândia;MG;3;08:00;17:00;2022-08-22
+64;Azevedo;E-commerce;  Uberlândia ;MG;3;08:00;17:00;2022-08-22
 65;Cardoso Ribeiro - ME;Varejo alimentar;Barueri;SP;1;13:00;18:00;2022-03-07
 66;da Luz Moura - EI;Varejo alimentar;Duque de Caxias;RJ;4;13:00;18:00;2018-09-28
 67;Cunha;Farmácia;Campinas;SP;2;13:00;18:00;2019-04-10
@@ -81,7 +81,7 @@
 80;Jesus;E-commerce;Uberlândia;MG;3;08:00;17:00;2024-02-16
 81;Brito Brito e Filhos;Varejo alimentar;Osasco;SP;1;06:00;12:00;2019-08-07
 82;Fogaça;Varejo alimentar;Uberlândia;MG;3;13:00;18:00;2020-11-30
-83;Jesus;Varejo alimentar;Piracicaba;SP;2;08:00;17:00;2018-08-27
+83;Jesus;;Piracicaba;SP;2;08:00;17:00;2018-08-27
 84;Siqueira;Varejo alimentar;Barueri;SP;1;07:00;14:00;2024-06-22
 85;Rocha e Filhos;E-commerce;Itajaí;SC;6;13:00;18:00;2020-03-31
 86;Araújo - ME;Materiais de construção;Cascavel;PR;5;08:00;17:00;2022-07-01
@@ -97,7 +97,8 @@
 96;Guerra Araújo S.A.;Materiais de construção;Chapecó;SC;6;13:00;18:00;2018-12-04
 97;Abreu;Varejo alimentar;Santo André;SP;1;08:00;17:00;2021-08-30
 98;da Luz;E-commerce;Barueri;SP;1;13:00;18:00;2024-09-17
-99;da Paz;Materiais de construção;Juiz de Fora;MG;3;13:00;18:00;2024-07-09
+98;da Luz;E-commerce;Barueri;SP;1;13:00;18:00;2024-09-17
+99;da Paz;Materiais de construção;  Juiz de Fora ;MG;3;13:00;18:00;2024-07-09
 100;Sampaio;Varejo alimentar;Barueri;SP;1;08:00;17:00;2022-02-17
 101;Cassiano;Farmácia;Belo Horizonte;MG;3;06:00;12:00;2018-01-21
 102;da Rocha Cunha S/A;Materiais de construção;São José dos Campos;SP;2;08:00;17:00;2021-08-29
@@ -176,10 +177,11 @@
 175;Pimenta Nunes Ltda.;Materiais de construção;São José dos Campos;SP;2;08:00;17:00;2020-12-01
 176;Novaes;Materiais de construção;Anápolis;GO;7;06:00;12:00;2020-01-07
 177;da Rosa Ltda.;Varejo alimentar;Ponta Grossa;PR;5;07:00;14:00;2020-02-01
-178;Lopes Viana - EI;E-commerce;Curitiba;PR;5;13:00;18:00;2021-06-06
+178;Lopes Viana - EI;;Curitiba;PR;5;13:00;18:00;2021-06-06
 179;Martins;Farmácia;Ribeirão Preto;SP;2;13:00;18:00;2018-07-09
 180;Macedo;E-commerce;São Bernardo do Campo;SP;1;06:00;12:00;2021-11-21
 181;Moraes Melo e Filhos;Varejo alimentar;Campo Grande;MS;7;13:00;18:00;2018-05-21
+182;Ribeiro Barros Ltda.;Materiais de construção;Osasco;SP;1;07:00;14:00;2018-10-07
 182;Ribeiro Barros Ltda.;Materiais de construção;Osasco;SP;1;07:00;14:00;2018-10-07
 183;Borges;E-commerce;Nova Iguaçu;RJ;4;13:00;18:00;2023-03-07
 184;Rocha das Neves S.A.;Varejo alimentar;Ponta Grossa;PR;5;07:00;14:00;2018-05-06
@@ -209,9 +211,9 @@
 208;Nogueira;Varejo alimentar;São Paulo;SP;1;06:00;12:00;2019-09-22
 209;Carvalho S.A.;Varejo alimentar;Ribeirão Preto;SP;2;08:00;17:00;2018-05-02
 210;Gomes Sales S.A.;Varejo alimentar;São Paulo;SP;1;08:00;17:00;2020-09-10
-211;Azevedo Leão - ME;Varejo alimentar;Duque de Caxias;RJ;4;06:00;12:00;2021-06-08
+211;Azevedo Leão - ME;Varejo alimentar;  Duque de Caxias ;RJ;4;06:00;12:00;2021-06-08
 212;Nogueira;Varejo alimentar;Sorocaba;SP;2;06:00;12:00;2018-01-05
-213;Leão;Farmácia;Florianópolis;SC;6;06:00;12:00;2019-12-04
+213;Leão;Farmácia;florianópolis;SC;6;06:00;12:00;2019-12-04
 214;Costela - ME;Materiais de construção;Sorocaba;SP;2;07:00;14:00;2021-01-07
 215;Vargas;Varejo alimentar;Blumenau;SC;6;07:00;14:00;2022-03-08
 216;Teixeira - EI;Varejo alimentar;Ribeirão Preto;SP;2;13:00;18:00;2022-10-14
@@ -224,7 +226,7 @@
 223;Silveira;E-commerce;Barueri;SP;1;13:00;18:00;2020-01-15
 224;Martins Cardoso - EI;Materiais de construção;Joinville;SC;6;08:00;17:00;2021-03-08
 225;Gonçalves - EI;E-commerce;Goiânia;GO;7;07:00;14:00;2019-01-15
-226;Barros e Filhos;Varejo alimentar;Londrina;PR;5;06:00;12:00;2022-03-17
+226;Barros e Filhos;Varejo alimentar;LONDRINA;PR;5;06:00;12:00;2022-03-17
 227;Carvalho;Varejo alimentar;São José dos Campos;SP;2;07:00;14:00;2024-01-13
 228;Cirino;Varejo alimentar;Campinas;SP;2;07:00;14:00;2018-02-18
 229;da Luz - ME;Materiais de construção;São Gonçalo;RJ;4;08:00;17:00;2023-10-13
@@ -254,7 +256,7 @@
 253;Ribeiro;Varejo alimentar;Campo Grande;MS;7;07:00;14:00;2020-05-14
 254;Azevedo;Varejo alimentar;Sorocaba;SP;2;13:00;18:00;2018-12-02
 255;Albuquerque;E-commerce;Rio de Janeiro;RJ;4;07:00;14:00;2023-02-03
-256;Mendonça;E-commerce;Guarulhos;SP;1;07:00;14:00;2023-04-11
+256;Mendonça;E-commerce;guarulhos;SP;1;07:00;14:00;2023-04-11
 257;Lopes Ltda.;Varejo alimentar;Osasco;SP;1;06:00;12:00;2021-05-09
 258;Santos;Varejo alimentar;São José dos Campos;SP;2;07:00;14:00;2019-10-26
 259;Lopes Cavalcanti e Filhos;Materiais de construção;Belo Horizonte;MG;3;13:00;18:00;2022-09-19
@@ -312,10 +314,10 @@
 311;da Luz Ribeiro S/A;Materiais de construção;Cascavel;PR;5;13:00;18:00;2018-09-27
 312;da Costa Cavalcanti - EI;Materiais de construção;Sorocaba;SP;2;08:00;17:00;2019-09-07
 313;Castro S/A;Farmácia;Guarulhos;SP;1;07:00;14:00;2020-07-16
-314;Machado;E-commerce;Osasco;SP;1;08:00;17:00;2023-09-18
+314;Machado;;Osasco;SP;1;08:00;17:00;2023-09-18
 315;da Rocha;Varejo alimentar;Osasco;SP;1;06:00;12:00;2021-03-08
 316;da Conceição Ltda.;Materiais de construção;Ponta Grossa;PR;5;06:00;12:00;2018-12-20
-317;Sampaio;E-commerce;São Paulo;SP;1;07:00;14:00;2020-01-03
+317;Sampaio;E-commerce;SÃO PAULO;SP;1;07:00;14:00;2020-01-03
 318;Barbosa;Materiais de construção;Guarulhos;SP;1;06:00;12:00;2020-12-17
 319;da Luz Viana e Filhos;Varejo alimentar;Brasília;DF;7;13:00;18:00;2024-07-27
 320;Lima Camargo - EI;E-commerce;Curitiba;PR;5;06:00;12:00;2019-11-24
@@ -336,10 +338,11 @@
 335;Oliveira;Materiais de construção;Osasco;SP;1;07:00;14:00;2022-02-11
 336;Teixeira S.A.;Materiais de construção;Londrina;PR;5;06:00;12:00;2021-07-13
 337;Moreira;Varejo alimentar;Ribeirão Preto;SP;2;07:00;14:00;2022-05-19
+337;Moreira;Varejo alimentar;Ribeirão Preto;SP;2;07:00;14:00;2022-05-19
 338;da Mota;Varejo alimentar;Londrina;PR;5;13:00;18:00;2018-11-01
 339;Pacheco Lopes e Filhos;E-commerce;São Paulo;SP;1;06:00;12:00;2018-06-06
 340;Borges;Materiais de construção;Brasília;DF;7;13:00;18:00;2018-12-17
-341;Ferreira;E-commerce;Piracicaba;SP;2;07:00;14:00;2024-09-02
+341;Ferreira;E-commerce;  Piracicaba ;SP;2;07:00;14:00;2024-09-02
 342;Farias;Varejo alimentar;Itajaí;SC;6;07:00;14:00;2019-05-07
 343;Rios;Materiais de construção;São Gonçalo;RJ;4;07:00;14:00;2018-01-17
 344;Castro Ltda.;Materiais de construção;Juiz de Fora;MG;3;07:00;14:00;2023-10-20
@@ -348,13 +351,13 @@
 347;Teixeira;Varejo alimentar;Londrina;PR;5;08:00;17:00;2023-04-14
 348;Marques S/A;Farmácia;Uberlândia;MG;3;06:00;12:00;2020-03-15
 349;da Cunha;Varejo alimentar;São Gonçalo;RJ;4;06:00;12:00;2018-01-25
-350;Camargo;Varejo alimentar;Joinville;SC;6;13:00;18:00;2022-07-11
+350;Camargo;;Joinville;SC;6;13:00;18:00;2022-07-11
 351;Moraes;Farmácia;Florianópolis;SC;6;07:00;14:00;2023-11-20
 352;Ribeiro - EI;Farmácia;Barueri;SP;1;07:00;14:00;2019-07-05
 353;Jesus;Varejo alimentar;Guarulhos;SP;1;08:00;17:00;2024-03-31
 354;Correia - EI;Varejo alimentar;São Paulo;SP;1;06:00;12:00;2020-12-16
 355;Pinto;Varejo alimentar;Santo André;SP;1;13:00;18:00;2020-05-29
-356;Pires;Varejo alimentar;Osasco;SP;1;08:00;17:00;2020-07-02
+356;Pires;Varejo alimentar;osasco;SP;1;08:00;17:00;2020-07-02
 357;Teixeira;E-commerce;Juiz de Fora;MG;3;06:00;12:00;2018-03-24
 358;Costela Ltda.;Varejo alimentar;Barueri;SP;1;13:00;18:00;2018-10-02
 359;da Paz Macedo e Filhos;E-commerce;Juiz de Fora;MG;3;06:00;12:00;2024-09-27
@@ -372,11 +375,12 @@
 371;Azevedo da Mota - ME;Varejo alimentar;São José dos Campos;SP;2;06:00;12:00;2021-07-04
 372;Viana;Farmácia;Bauru;SP;2;13:00;18:00;2019-07-03
 373;Abreu;E-commerce;Maringá;PR;5;07:00;14:00;2024-10-17
-374;Silveira;Varejo alimentar;Betim;MG;3;06:00;12:00;2022-09-07
+374;Silveira;Varejo alimentar;BETIM;MG;3;06:00;12:00;2022-09-07
 375;Pastor;E-commerce;Anápolis;GO;7;07:00;14:00;2024-06-13
 376;Cassiano;Materiais de construção;Santo André;SP;1;08:00;17:00;2018-04-09
-377;Nascimento;Materiais de construção;Belo Horizonte;MG;3;06:00;12:00;2019-01-22
-378;Ferreira;Varejo alimentar;Betim;MG;3;06:00;12:00;2021-04-05
+377;Nascimento;Materiais de construção;belo horizonte;MG;3;06:00;12:00;2019-01-22
+378;Ferreira;;Betim;MG;3;06:00;12:00;2021-04-05
+379;Novaes;E-commerce;Cascavel;PR;5;07:00;14:00;2024-12-02
 379;Novaes;E-commerce;Cascavel;PR;5;07:00;14:00;2024-12-02
 380;Marques;Varejo alimentar;Uberlândia;MG;3;06:00;12:00;2019-11-23
 381;Correia;Farmácia;Curitiba;PR;5;07:00;14:00;2019-09-08
@@ -386,9 +390,10 @@
 385;Santos;Farmácia;Cuiabá;MT;7;08:00;17:00;2024-07-18
 386;Gomes;Materiais de construção;Sorocaba;SP;2;06:00;12:00;2018-10-30
 387;Monteiro Andrade S.A.;Varejo alimentar;Curitiba;PR;5;07:00;14:00;2023-02-11
+387;Monteiro Andrade S.A.;Varejo alimentar;Curitiba;PR;5;07:00;14:00;2023-02-11
 388;Brito;Farmácia;Barueri;SP;1;13:00;18:00;2021-08-23
 389;Brito;Materiais de construção;Duque de Caxias;RJ;4;06:00;12:00;2018-10-18
-390;Albuquerque;Farmácia;Uberlândia;MG;3;06:00;12:00;2018-04-13
+390;Albuquerque;Farmácia;UBERLÂNDIA;MG;3;06:00;12:00;2018-04-13
 391;Jesus Rezende S.A.;Varejo alimentar;Betim;MG;3;06:00;12:00;2022-01-08
 392;Melo Ltda.;E-commerce;Ribeirão Preto;SP;2;06:00;12:00;2018-09-05
 393;Pinto;E-commerce;Ribeirão Preto;SP;2;13:00;18:00;2019-09-19
@@ -416,9 +421,9 @@
 415;Porto;Materiais de construção;Santo André;SP;1;13:00;18:00;2022-07-25
 416;Sales;Varejo alimentar;Anápolis;GO;7;06:00;12:00;2020-06-08
 417;Marques;E-commerce;Osasco;SP;1;07:00;14:00;2023-12-12
-418;Costa;Varejo alimentar;Londrina;PR;5;06:00;12:00;2021-10-13
+418;Costa;Varejo alimentar;londrina;PR;5;06:00;12:00;2021-10-13
 419;Mendes;Materiais de construção;Ribeirão Preto;SP;2;08:00;17:00;2019-02-19
-420;da Costa - ME;Varejo alimentar;Osasco;SP;1;13:00;18:00;2023-01-20
+420;da Costa - ME;Varejo alimentar;OSASCO;SP;1;13:00;18:00;2023-01-20
 421;Oliveira;Varejo alimentar;Cuiabá;MT;7;06:00;12:00;2022-02-14
 422;Sampaio;Farmácia;Juiz de Fora;MG;3;06:00;12:00;2021-07-23
 423;Almeida;Farmácia;Goiânia;GO;7;07:00;14:00;2024-06-14
