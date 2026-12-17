@@ -37,6 +37,14 @@ ocorrencias_entrega AS (
     SELECT id_entrega, COUNT(*) AS qtd_ocorrencias
     FROM logistica.ocorrencias
     GROUP BY id_entrega
+),
+-- Rateio do custo variável: o custo da viagem dividido igualmente entre as entregas da rota.
+-- Permite analisar custo por região, cliente ou segmento.
+custo_rateado AS (
+    SELECT cv.id_viagem, cv.custo / qtd.entregas AS custo_por_entrega
+    FROM (SELECT id_viagem, SUM(valor) AS custo FROM logistica.custos_viagem GROUP BY id_viagem) AS cv
+    JOIN (SELECT id_viagem, COUNT(*) AS entregas FROM logistica.entregas GROUP BY id_viagem) AS qtd
+      ON qtd.id_viagem = cv.id_viagem
 )
 SELECT
     e.id_entrega,
@@ -61,6 +69,7 @@ SELECT
     e.quantidade_entregue,
     ROUND(cp.peso_kg, 2)   AS peso_kg,
     ROUND(cp.volume_m3, 3) AS volume_m3,
+    ROUND(cr.custo_por_entrega, 2) AS custo_variavel_rateado,
 
     -- Indicadores por entrega (1 = sim, 0 = não): a MÉDIA vira percentual.
     CASE WHEN e.status_entrega IN ('Entregue', 'Parcial')
@@ -86,7 +95,8 @@ JOIN logistica.clientes             AS c  ON c.id_cliente  = p.id_cliente
 JOIN logistica.regioes              AS r  ON r.id_regiao   = c.id_regiao
 JOIN logistica.centros_distribuicao AS cd ON cd.id_cd      = v.id_cd
 JOIN carga_pedido                   AS cp ON cp.id_pedido  = e.id_pedido
-LEFT JOIN ocorrencias_entrega       AS oe ON oe.id_entrega = e.id_entrega;
+LEFT JOIN ocorrencias_entrega       AS oe ON oe.id_entrega = e.id_entrega
+LEFT JOIN custo_rateado             AS cr ON cr.id_viagem  = e.id_viagem;
 
 
 -- -----------------------------------------------------------------------------
