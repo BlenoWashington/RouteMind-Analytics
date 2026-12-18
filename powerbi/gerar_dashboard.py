@@ -182,6 +182,12 @@ class Pagina:
         for valor, c in (cores_categoria or {}).items():
             pontos.append({"properties": {"fill": cor(c)}, "selector": {"data": [{"scopeId": {"Comparison": {
                 "ComparisonKind": 0, "Left": eixo, "Right": {"Literal": {"Value": "'" + valor + "'"}}}}}]}})
+        if tipo == "lineClusteredColumnComboChart" and cores and not cor_por:
+            # no gráfico combinado o Power BI pinta as colunas com a cor PADRÃO do visual
+            # (sem seletor), não com a cor da série: repetimos aqui a cor da 1ª medida
+            primeira = cores.get(valores[0]["Measure"]["Property"])
+            if primeira:
+                pontos.append({"properties": {"fill": cor(primeira)}})
         if cor_por:   # cor de cada barra vem de uma medida (semáforo)
             pontos.append({"properties": {"fill": cor_medida(cor_por)},
                            "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}})
@@ -273,7 +279,7 @@ p1.grafico("otdPorCD", "clusteredColumnChart", bb, col(CD, "nome_cd"), [mea("OTD
            sort=DESC(mea("OTD %")), cor_por="Cor OTD", tooltip=TT)
 p1.grafico("volumeServico", "lineClusteredColumnComboChart", c, MES_DATA, [mea("Total Entregas")],
            "Volume × nível de serviço", "Colunas = entregas · linha = OTD", sort=ASC(MES_DATA), rotulos=False,
-           legenda=True, y2=[mea("OTD %")], cores={"Total Entregas": CINZA3, "OTD %": ACC}, continuo=True)
+           legenda=True, y2=[mea("OTD %")], cores={"Total Entregas": CINZA2, "OTD %": ACC}, continuo=True)
 
 # ---- Página 2 · Custos
 p2.filtros([F_PERIODO, F_CD])
