@@ -224,3 +224,7 @@ __marimo__/
 
 # Configurações pessoais do VS Code
 .vscode/
+
+# Power BI: cache local dos dados e configuracoes da maquina
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json

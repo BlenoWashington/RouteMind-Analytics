@@ -1,0 +1,116 @@
+table 'logistica clientes'
+	lineageTag: dfcb78f0-77d3-4b00-ba72-985784615935
+
+	column id_cliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7f774635-45df-476b-bfd6-7ec5ad7e24a3
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_fantasia
+		dataType: string
+		lineageTag: 7a5fecc3-92ff-493e-a876-2ac6fc006413
+		summarizeBy: none
+		sourceColumn: nome_fantasia
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: 7aef675b-f4a9-4ba9-9372-9a52dd8787f1
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 0f3f563b-fe14-4fbf-9364-93c3cd2f89d7
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: efa10bb9-0ec8-4fc0-8d72-4c6d05a7c7e4
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caixas = CALCULATE ( SUM ( 'logistica vw_entregas'[qtd_pedida] ) ) + 0
+		dataType: int64
+		formatString: #,0
+		lineageTag: c1e377d2-36f4-494c-8cd8-d598dbfaad0a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ranking = RANKX ( ALL ( 'logistica clientes' ), 'logistica clientes'[Caixas] + 'logistica clientes'[id_cliente] / 1000000, , DESC )
+		dataType: int64
+		formatString: 0
+		lineageTag: 67b81d9b-666e-4a83-87b8-da8814ed94cb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Acumulado' = VAR r = 'logistica clientes'[Ranking] RETURN DIVIDE ( SUMX ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[Ranking] <= r ), 'logistica clientes'[Caixas] ), CALCULATE ( SUM ( 'logistica clientes'[Caixas] ), ALL ( 'logistica clientes' ) ) )
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4093ca97-d42f-42b5-b7c3-3d7a51e6c146
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Acumulado Anterior' = 'logistica clientes'[% Acumulado] - DIVIDE ( 'logistica clientes'[Caixas], CALCULATE ( SUM ( 'logistica clientes'[Caixas] ), ALL ( 'logistica clientes' ) ) )
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 2b39e460-7790-4aba-82d3-aa6789164cdc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% da Carteira' = DIVIDE ( 'logistica clientes'[Ranking], COUNTROWS ( ALL ( 'logistica clientes' ) ) )
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 62c785f4-3de4-43a8-be21-d170c7e2cdb2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa da Carteira' = FORMAT ( ROUNDUP ( 'logistica clientes'[% da Carteira] * 20, 0 ) * 0.05, "0%" )
+		dataType: string
+		lineageTag: 63568495-b741-4052-8450-4a8b108ecad0
+		summarizeBy: none
+		sortByColumn: 'Ordem Faixa'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem Faixa' = ROUNDUP ( 'logistica clientes'[% da Carteira] * 20, 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24d52cf2-9d8d-4aaa-a648-fcb9af3639cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica clientes' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_clientes = Fonte{[Schema="logistica",Item="clientes"]}[Data],
+				    Colunas = Table.SelectColumns(logistica_clientes, {"id_cliente", "nome_fantasia", "segmento", "cidade", "uf"})
+				in
+				    Colunas
+
+	annotation PBI_ResultType = Table
+

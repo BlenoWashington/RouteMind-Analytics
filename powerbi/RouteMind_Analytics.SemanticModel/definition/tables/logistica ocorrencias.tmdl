@@ -1,0 +1,59 @@
+table 'logistica ocorrencias'
+	lineageTag: f5741691-04b4-4c54-862e-1f1ef74f16f6
+
+	column id_ocorrencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91c10c7d-5255-4c5c-b210-432b7764911a
+		summarizeBy: none
+		sourceColumn: id_ocorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_entrega
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b58755b3-0b92-46ba-a667-85b6ae9ae6ec
+		summarizeBy: none
+		sourceColumn: id_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_ocorrencia
+		dataType: string
+		lineageTag: 6c76e27b-2772-40fa-812a-1feaf13c741a
+		summarizeBy: none
+		sourceColumn: tipo_ocorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_hora
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b5062bde-2070-4001-875c-833708549fd3
+		summarizeBy: none
+		sourceColumn: data_hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 49acb93a-8127-4dd8-9e81-17154290f8db
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica ocorrencias' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_ocorrencias = Fonte{[Schema="logistica",Item="ocorrencias"]}[Data]
+				in
+				    logistica_ocorrencias
+
+	annotation PBI_ResultType = Table
+

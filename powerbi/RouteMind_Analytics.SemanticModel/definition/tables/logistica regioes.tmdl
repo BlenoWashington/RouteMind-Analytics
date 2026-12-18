@@ -1,0 +1,64 @@
+table 'logistica regioes'
+	lineageTag: fbba5969-7bd4-4af3-b55a-937f76a01bc2
+
+	column id_regiao
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5884c864-52eb-4e0c-bfb0-31da02419f86
+		summarizeBy: none
+		sourceColumn: id_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_regiao
+		dataType: string
+		lineageTag: adbff26d-6147-4fc0-9652-ad29b72bbd3e
+		summarizeBy: none
+		sourceColumn: nome_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: b2fb750d-e779-4e71-9275-19fffeb67cbb
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_area
+		dataType: string
+		lineageTag: ed2b2c3e-337f-4069-81fd-ad12f91607b3
+		summarizeBy: none
+		sourceColumn: tipo_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude = SWITCH ( 'logistica regioes'[nome_regiao], "Grande São Paulo", -23.55, "Interior de SP", -22.32, "Rio de Janeiro", -22.91, "Minas Gerais", -19.92, "Paraná", -25.43, "Santa Catarina", -27.24, "Centro-Oeste", -15.79, BLANK () )
+		dataType: double
+		lineageTag: 36c4da53-3c37-49ba-9356-e21c5f574d4c
+		dataCategory: Latitude
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude = SWITCH ( 'logistica regioes'[nome_regiao], "Grande São Paulo", -46.63, "Interior de SP", -48.56, "Rio de Janeiro", -43.17, "Minas Gerais", -43.94, "Paraná", -50.16, "Santa Catarina", -50.22, "Centro-Oeste", -47.88, BLANK () )
+		dataType: double
+		lineageTag: c9b7bf11-65c3-433f-8ba9-f0fea8771f8d
+		dataCategory: Longitude
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica regioes' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_regioes = Fonte{[Schema="logistica",Item="regioes"]}[Data]
+				in
+				    logistica_regioes
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,481 @@
+table _Medidas
+	lineageTag: b7f34b1f-d94b-431e-b79e-6f334cd26454
+
+	measure 'Total Entregas' = COUNTROWS ( 'logistica vw_entregas' )
+		formatString: #,0
+		displayFolder: 1. Nível de serviço
+		lineageTag: 576c365f-8ef1-4a85-b64c-21bb5b6b09d6
+
+	measure 'OTD %' = AVERAGE ( 'logistica vw_entregas'[flag_otd] )
+		formatString: 0.0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: eb3fe171-4434-41c1-bc20-d6f5097fdbcc
+
+	measure 'OTIF %' = AVERAGE ( 'logistica vw_entregas'[flag_otif] )
+		formatString: 0.0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: bf372816-7970-413a-a9ec-4c61b159a34d
+
+	measure 'Taxa de Atraso %' = 1 - [OTD %]
+		formatString: 0.0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: b5f8400d-888d-495a-81bc-e8d2e204e1aa
+
+	measure 'Taxa de Ocorrências %' = AVERAGE ( 'logistica vw_entregas'[flag_ocorrencia] )
+		formatString: 0.0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: d210f2ed-ad84-474e-9dcd-79d4a05f6b98
+
+	measure 'Índice de Sucesso %' = AVERAGE ( 'logistica vw_entregas'[flag_sucesso] )
+		formatString: 0.0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: fbf25c73-7b79-49a4-83f5-1aabb79ca39f
+
+	measure 'Lead Time Médio (h)' = AVERAGE ( 'logistica vw_entregas'[lead_time_horas] )
+		formatString: #,0.0
+		displayFolder: 1. Nível de serviço
+		lineageTag: eed99c89-8e2e-4ab4-be7e-48174f99f9bd
+
+	measure 'Tempo Médio de Transporte (h)' = AVERAGE ( 'logistica vw_entregas'[horas_transporte] )
+		formatString: #,0.0
+		displayFolder: 1. Nível de serviço
+		lineageTag: c414a776-7ba8-4fa2-9305-47d7e59f6bf0
+
+	measure 'Meta OTD' = IF ( NOT ISBLANK ( [Total Entregas] ), 0.90 )
+		formatString: 0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: bd19bed6-f9e9-41fc-8038-51e273d1874e
+
+	measure 'Entregas Atrasadas' = CALCULATE ( [Total Entregas], 'logistica vw_entregas'[flag_otd] = 0 )
+		formatString: #,0
+		displayFolder: 1. Nível de serviço
+		lineageTag: c937d741-b2f4-40b2-8f83-a326fc5b931a
+
+	measure 'Total Ocorrências' = COUNTROWS ( 'logistica ocorrencias' )
+		formatString: #,0
+		displayFolder: 1. Nível de serviço
+		lineageTag: 8458a699-da5f-4387-9bee-9fd8173f796a
+
+	measure 'Custo Variável' = SUM ( 'logistica vw_custos_mensais_veiculo'[custo_variavel] )
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: ca6ef252-ac69-4beb-a0c5-0f1713a99fb8
+
+	measure 'Custo Fixo' = SUM ( 'logistica vw_custos_mensais_veiculo'[custo_fixo] )
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: 711e33d1-d744-4574-aad9-d3aeac07d566
+
+	measure Depreciação = SUM ( 'logistica vw_custos_mensais_veiculo'[depreciacao] )
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: 12def930-3757-4256-87c5-9ea5008a5668
+
+	measure 'Custo Logístico Total' = [Custo Variável] + [Custo Fixo] + [Depreciação]
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: 2eec9416-722a-4b52-b6f0-27ff9a63939d
+
+	measure 'Km Rodados' = SUM ( 'logistica vw_custos_mensais_veiculo'[km] )
+		formatString: #,0
+		displayFolder: 2. Custos
+		lineageTag: a6053da6-c0ee-49de-b0d5-7b3ed0f0cd6a
+
+	measure 'Custo por Entrega' = DIVIDE ( [Custo Logístico Total], [Total Entregas] )
+		formatString: \R$ #,0.00
+		displayFolder: 2. Custos
+		lineageTag: d64e4d17-696d-435a-91c8-43e1bb81e23c
+
+	measure 'Custo por Km' = DIVIDE ( [Custo Logístico Total], [Km Rodados] )
+		formatString: \R$ #,0.00
+		displayFolder: 2. Custos
+		lineageTag: 89fcdcef-b1bf-4c71-bf4a-73b435130622
+
+	measure 'Custo Mês Anterior' = CALCULATE ( [Custo Logístico Total], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: cf833c48-660e-43aa-96bf-6b656ccf7d1c
+
+	measure 'Variação Custo vs Mês Anterior %' = DIVIDE ( [Custo Logístico Total] - [Custo Mês Anterior], [Custo Mês Anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Custos
+		lineageTag: bfc63c48-f963-4389-a767-15c0245d837e
+
+	measure 'Total Viagens' = COUNTROWS ( 'logistica vw_viagens' )
+		formatString: #,0
+		displayFolder: 3. Frota e viagens
+		lineageTag: f06e21e0-f053-4e7a-ae69-f64519c85c8c
+
+	measure 'Taxa de Ocupação %' = AVERAGE ( 'logistica vw_viagens'[taxa_ocupacao] )
+		formatString: 0.0%
+		displayFolder: 3. Frota e viagens
+		lineageTag: e3b660f0-2a82-41e4-8f8d-71673777c633
+
+	measure 'Viagens Abaixo de 50%' = DIVIDE ( CALCULATE ( [Total Viagens], 'logistica vw_viagens'[taxa_ocupacao] < 0.5 ), [Total Viagens] )
+		formatString: 0.0%
+		displayFolder: 3. Frota e viagens
+		lineageTag: 7deb3594-1704-416e-9255-d725df4dd2ef
+
+	measure 'Entregas por Viagem' = DIVIDE ( SUM ( 'logistica vw_viagens'[entregas_na_rota] ), [Total Viagens] )
+		formatString: #,0.0
+		displayFolder: 3. Frota e viagens
+		lineageTag: 23c41388-38ba-404a-ac8d-6a70cd9193b8
+
+	measure 'Custo Variável por Km (viagens)' = DIVIDE ( SUM ( 'logistica vw_viagens'[custo_variavel] ), SUM ( 'logistica vw_viagens'[km_realizado] ) )
+		formatString: \R$ #,0.00
+		displayFolder: 3. Frota e viagens
+		lineageTag: e04a66a1-c0d4-453c-86c3-251cc55d3894
+
+	measure 'Veículos Utilizados' = DISTINCTCOUNT ( 'logistica vw_viagens'[id_veiculo] )
+		formatString: #,0
+		displayFolder: 3. Frota e viagens
+		lineageTag: 6ecc6a38-b37f-464e-81a8-f70191435e60
+
+	measure 'Entregas por Veículo' = DIVIDE ( SUM ( 'logistica vw_viagens'[entregas_na_rota] ), [Veículos Utilizados] )
+		formatString: #,0.0
+		displayFolder: 3. Frota e viagens
+		lineageTag: a01b304a-8190-4303-97d1-0807173eb16b
+
+	measure 'Entregas Analisadas' = COUNTROWS ( 'logistica previsoes_atraso' )
+		formatString: #,0
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: f133066f-d625-47d0-baa5-2b95c0bdfdf6
+
+	measure 'Entregas Alto Risco' = CALCULATE ( [Entregas Analisadas], 'logistica previsoes_atraso'[classe_risco] = "Alto" )
+		formatString: #,0
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: 975689b4-0466-4161-abb9-af3de1e1a299
+
+	measure '% Alto Risco' = DIVIDE ( [Entregas Alto Risco], [Entregas Analisadas] )
+		formatString: 0.0%
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: c69b67e3-5f65-4ab1-ae4d-2a7b65600d1a
+
+	measure 'Probabilidade Média de Atraso' = AVERAGE ( 'logistica previsoes_atraso'[probabilidade_atraso] )
+		formatString: 0.0%
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: 623ebf62-7efc-4458-9fc5-c0ba096b5408
+
+	measure 'Atrasos Previstos' = CALCULATE ( [Entregas Analisadas], 'logistica previsoes_atraso'[probabilidade_atraso] >= 0.5 )
+		formatString: #,0
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: caf54adf-aad8-4358-9113-10bd51fbb61c
+
+	measure 'Atrasos Reais' = CALCULATE ( [Entregas Analisadas], 'logistica previsoes_atraso'[status_real] = "Atrasou" )
+		formatString: #,0
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: a3280abd-0470-4ccd-a76b-4607e45e4e8c
+
+	measure 'Taxa Real de Atraso' = DIVIDE ( [Atrasos Reais], [Entregas Analisadas] )
+		formatString: 0.0%
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: a99927a7-8f12-4339-be76-5b5ebfa85528
+
+	measure 'Atrasos Avisados' = CALCULATE ( [Entregas Analisadas], 'logistica previsoes_atraso'[probabilidade_atraso] >= 0.5, 'logistica previsoes_atraso'[status_real] = "Atrasou" )
+		formatString: #,0
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: df56802b-a8c4-46fd-bc0b-7ac4c0febeda
+
+	measure 'Recall do Modelo' = DIVIDE ( [Atrasos Avisados], [Atrasos Reais] )
+		formatString: 0.0%
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: c9351852-c369-4b74-8d06-9f2a814606d3
+
+	measure 'Precisão do Modelo' = DIVIDE ( [Atrasos Avisados], [Atrasos Previstos] )
+		formatString: 0.0%
+		displayFolder: 4. Inteligência preditiva
+		lineageTag: 243b7c24-67c8-409f-964b-15d1f2b59c61
+
+	measure 'Título OTD' = "OTD de " & FORMAT ( [OTD %], "0.0%" ) & " · meta de " & FORMAT ( [Meta OTD], "0%" )
+		displayFolder: 5. Textos
+		lineageTag: 9b184e21-f223-46ff-a229-714a5d6ca838
+
+	measure 'Total Entregas · Mês Anterior' = CALCULATE ( [Total Entregas], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 6. Comparações
+		lineageTag: 519e9154-6ea3-44b0-a299-e532645985fb
+
+	measure 'Taxa de Atraso % · Mês Anterior' = CALCULATE ( [Taxa de Atraso %], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: ed700820-deea-4059-83f0-c6ef96e70e43
+
+	measure 'Lead Time Médio (h) · Mês Anterior' = CALCULATE ( [Lead Time Médio (h)], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0.0
+		displayFolder: 6. Comparações
+		lineageTag: cb3a61e0-6a19-48ff-bb60-1cc79c93e872
+
+	measure 'Custo Logístico Total · Mês Anterior' = CALCULATE ( [Custo Logístico Total], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0
+		displayFolder: 6. Comparações
+		lineageTag: 9164898b-3a10-499a-9273-e495ae844432
+
+	measure 'Custo por Entrega · Mês Anterior' = CALCULATE ( [Custo por Entrega], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0.00
+		displayFolder: 6. Comparações
+		lineageTag: 0c3125ad-a5dd-4946-9b65-c44ceccb3093
+
+	measure 'Custo por Km · Mês Anterior' = CALCULATE ( [Custo por Km], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0.00
+		displayFolder: 6. Comparações
+		lineageTag: a66d908e-2836-4d53-83b6-8b9f287aa648
+
+	measure 'Custo Variável · Mês Anterior' = CALCULATE ( [Custo Variável], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0
+		displayFolder: 6. Comparações
+		lineageTag: ceb5b851-a75a-4efa-8837-43683c9038ce
+
+	measure 'Custo Fixo · Mês Anterior' = CALCULATE ( [Custo Fixo], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0
+		displayFolder: 6. Comparações
+		lineageTag: cd42d64a-74da-4925-a177-b03186de59f2
+
+	measure 'Depreciação · Mês Anterior' = CALCULATE ( [Depreciação], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: \R$ #,0
+		displayFolder: 6. Comparações
+		lineageTag: 3cd4101c-3090-4fec-8ca7-435b4cd2afeb
+
+	measure 'Total Viagens · Mês Anterior' = CALCULATE ( [Total Viagens], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 6. Comparações
+		lineageTag: 8dec2f00-7696-4eca-8601-18eb7b02761f
+
+	measure 'Entregas por Viagem · Mês Anterior' = CALCULATE ( [Entregas por Viagem], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0.0
+		displayFolder: 6. Comparações
+		lineageTag: f28bcace-8b89-4799-8373-b0b00ce97ec4
+
+	measure 'Taxa de Ocupação % · Mês Anterior' = CALCULATE ( [Taxa de Ocupação %], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: 3673f855-764c-46f2-ab64-ec701efce393
+
+	measure 'Taxa de Ocorrências % · Mês Anterior' = CALCULATE ( [Taxa de Ocorrências %], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: 6255257b-4e0f-419e-ac9b-62e171414519
+
+	measure 'Tempo Médio de Transporte (h) · Mês Anterior' = CALCULATE ( [Tempo Médio de Transporte (h)], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0.0
+		displayFolder: 6. Comparações
+		lineageTag: 79825626-55bf-4b59-9908-ebcbde24a9da
+
+	measure 'Índice de Sucesso % · Mês Anterior' = CALCULATE ( [Índice de Sucesso %], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: b2104f18-197c-41e1-a052-c57e4dc3add2
+
+	measure 'Entregas Analisadas · Mês Anterior' = CALCULATE ( [Entregas Analisadas], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 6. Comparações
+		lineageTag: ce79644e-cf03-448b-8417-67c661233acc
+
+	measure 'Entregas Alto Risco · Mês Anterior' = CALCULATE ( [Entregas Alto Risco], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 6. Comparações
+		lineageTag: 33141dae-27a2-490f-a546-bd10a0d0b79f
+
+	measure '% Alto Risco · Mês Anterior' = CALCULATE ( [% Alto Risco], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: bfafb26a-c85c-4b15-82a9-39c097ec8f7b
+
+	measure 'Probabilidade Média de Atraso · Mês Anterior' = CALCULATE ( [Probabilidade Média de Atraso], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: c6218c28-8a53-4d07-83c9-58968c8cd886
+
+	measure 'Recall do Modelo · Mês Anterior' = CALCULATE ( [Recall do Modelo], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: 3cb4df2b-f0ce-4929-a4eb-d80f1ed3de3c
+
+	measure 'Precisão do Modelo · Mês Anterior' = CALCULATE ( [Precisão do Modelo], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: cf0d6cfe-0de9-46f7-82df-edb14c6c1777
+
+	measure 'Entregas Atrasadas · Mês Anterior' = CALCULATE ( [Entregas Atrasadas], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 6. Comparações
+		lineageTag: 52f8929b-f98d-4239-ba87-941037fe7006
+
+	measure 'OTD % · Mês Anterior' = CALCULATE ( [OTD %], DATEADD ( 'logistica calendario'[data], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 6. Comparações
+		lineageTag: 93e8dedd-488d-4ae2-9ea1-275b06046067
+
+	measure 'Meta OTIF' = IF ( NOT ISBLANK ( [Total Entregas] ), 0.90 )
+		formatString: 0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: 0859442c-a580-402f-ac71-1c36defb29ff
+
+	measure 'Cor OTD' = SWITCH ( TRUE (), ISBLANK ( [OTD %] ), BLANK (), [OTD %] < 0.70, "#E5484D", [OTD %] < 0.85, "#F5A524", "#00A888" )
+		displayFolder: 7. Cores
+		lineageTag: d423db02-706f-488d-8a64-4bda2ef2e180
+
+	measure 'Cor Risco' = SWITCH ( TRUE (), ISBLANK ( [% Alto Risco] ), BLANK (), [% Alto Risco] >= 0.30, "#E5484D", [% Alto Risco] >= 0.15, "#F5A524", "#00A888" )
+		displayFolder: 7. Cores
+		lineageTag: 4dc8cdd8-45a1-4445-92f1-38cae024568f
+
+	measure 'Cor Ocupação' = SWITCH ( TRUE (), ISBLANK ( [Taxa de Ocupação %] ), BLANK (), [Taxa de Ocupação %] < 0.50, "#E5484D", [Taxa de Ocupação %] < 0.70, "#F5A524", "#00A888" )
+		displayFolder: 7. Cores
+		lineageTag: 2e1e5c67-d86c-4425-a83e-9d6431c0ce53
+
+	measure 'Pior Região (OTD)' = VAR t = FILTER ( ADDCOLUMNS ( VALUES ( 'logistica regioes'[nome_regiao] ), "@v", [OTD %] ), NOT ISBLANK ( [@v] ) ) VAR w = TOPN ( 1, t, [@v], ASC ) RETURN IF ( COUNTROWS ( t ) > 0, MAXX ( w, 'logistica regioes'[nome_regiao] ) & "  ·  " & FORMAT ( MAXX ( w, [@v] ), "0.0%" ) )
+		displayFolder: 5. Textos
+		lineageTag: 575b0e98-5475-4cbb-a6f2-d03bd3813993
+
+	measure 'Pior CD (OTD)' = VAR t = FILTER ( ADDCOLUMNS ( VALUES ( 'logistica centros_distribuicao'[nome_cd] ), "@v", [OTD %] ), NOT ISBLANK ( [@v] ) ) VAR w = TOPN ( 1, t, [@v], ASC ) RETURN IF ( COUNTROWS ( t ) > 0, MAXX ( w, 'logistica centros_distribuicao'[nome_cd] ) & "  ·  " & FORMAT ( MAXX ( w, [@v] ), "0.0%" ) )
+		displayFolder: 5. Textos
+		lineageTag: 88059cee-2dbb-4319-add1-2ea8e4ed7319
+
+	measure 'Principal Ocorrência' = VAR t = FILTER ( ADDCOLUMNS ( VALUES ( 'logistica ocorrencias'[tipo_ocorrencia] ), "@v", [Total Ocorrências] ), NOT ISBLANK ( [@v] ) ) VAR w = TOPN ( 1, t, [@v], DESC ) RETURN IF ( COUNTROWS ( t ) > 0, MAXX ( w, 'logistica ocorrencias'[tipo_ocorrencia] ) & "  ·  " & FORMAT ( MAXX ( w, [@v] ), "#,0" ) )
+		displayFolder: 5. Textos
+		lineageTag: 4a04ae10-21d1-40cc-a6f3-bd8e5f4b4119
+
+	measure 'Gap para Meta (p.p.)' = IF ( NOT ISBLANK ( [OTD %] ), ( [OTD %] - 0.90 ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 1. Nível de serviço
+		lineageTag: e5246cff-a14a-4708-b501-3e31a44d92d2
+
+	measure 'Custo dos Atrasos (estimado)' = DIVIDE ( [Custo Logístico Total], [Total Entregas] ) * [Entregas Atrasadas]
+		formatString: \R$ #,0
+		displayFolder: 2. Custos
+		lineageTag: 7cd25c09-241a-49ad-8881-3adbf4dd2bd3
+
+	measure 'Corte A Selecionado' = ROUND ( SELECTEDVALUE ( 'Corte Classe A'[Corte A], 0.80 ), 2 )
+		formatString: 0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 06a1a45a-b9d6-4eee-8a35-bc7f46a16b90
+
+	measure 'Total Clientes' = COUNTROWS ( 'logistica clientes' )
+		formatString: #,0
+		displayFolder: 8. Curva ABC
+		lineageTag: 37c4cd71-5c8c-47b9-be55-4cb3d6899acd
+
+	measure 'Clientes Classe A' = VAR c = [Corte A Selecionado] RETURN COUNTROWS ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] < c ) )
+		formatString: #,0
+		displayFolder: 8. Curva ABC
+		lineageTag: ac744700-ce83-4ece-adc5-b8e61913fd33
+
+	measure '% Volume Classe A' = VAR c = [Corte A Selecionado] RETURN DIVIDE ( SUMX ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] < c ), 'logistica clientes'[Caixas] ), SUMX ( ALL ( 'logistica clientes' ), 'logistica clientes'[Caixas] ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: c9949a37-f54b-4fdf-9f31-aa4d4f3c6f5d
+
+	measure '% Carteira Classe A' = DIVIDE ( [Clientes Classe A], CALCULATE ( [Total Clientes], ALL ( 'logistica clientes' ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: c2c141b5-a60a-4880-b2c9-9a5248221607
+
+	measure 'OTD Classe A' = VAR c = [Corte A Selecionado] RETURN CALCULATE ( [OTD %], FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] < c ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 0d71f98b-2044-46a7-8ee6-6021004311aa
+
+	measure 'Clientes Classe B' = VAR c = [Corte A Selecionado] RETURN COUNTROWS ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= c && 'logistica clientes'[% Acumulado Anterior] < 0.95 ) )
+		formatString: #,0
+		displayFolder: 8. Curva ABC
+		lineageTag: 16acb2c6-0304-4b45-960d-a8be6eb2a0a9
+
+	measure '% Volume Classe B' = VAR c = [Corte A Selecionado] RETURN DIVIDE ( SUMX ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= c && 'logistica clientes'[% Acumulado Anterior] < 0.95 ), 'logistica clientes'[Caixas] ), SUMX ( ALL ( 'logistica clientes' ), 'logistica clientes'[Caixas] ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 09f4805b-cfa3-4308-a1fe-56bca38bcf8e
+
+	measure '% Carteira Classe B' = DIVIDE ( [Clientes Classe B], CALCULATE ( [Total Clientes], ALL ( 'logistica clientes' ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 9d66dd48-eb69-4744-8c17-76e91846e4be
+
+	measure 'OTD Classe B' = VAR c = [Corte A Selecionado] RETURN CALCULATE ( [OTD %], FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= c && 'logistica clientes'[% Acumulado Anterior] < 0.95 ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: fc6268a0-8767-43fa-966f-97a8f3bdc219
+
+	measure 'Clientes Classe C' = VAR c = [Corte A Selecionado] RETURN COUNTROWS ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= 0.95 ) )
+		formatString: #,0
+		displayFolder: 8. Curva ABC
+		lineageTag: fed00809-dc92-4853-beec-e77afd92047c
+
+	measure '% Volume Classe C' = VAR c = [Corte A Selecionado] RETURN DIVIDE ( SUMX ( FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= 0.95 ), 'logistica clientes'[Caixas] ), SUMX ( ALL ( 'logistica clientes' ), 'logistica clientes'[Caixas] ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 98ebcf3c-1e21-48c1-876c-f7b5eee491ea
+
+	measure '% Carteira Classe C' = DIVIDE ( [Clientes Classe C], CALCULATE ( [Total Clientes], ALL ( 'logistica clientes' ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: fa5638f7-3afd-4bab-8176-174e05ab2548
+
+	measure 'OTD Classe C' = VAR c = [Corte A Selecionado] RETURN CALCULATE ( [OTD %], FILTER ( ALL ( 'logistica clientes' ), 'logistica clientes'[% Acumulado Anterior] >= 0.95 ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 9131bbd4-1676-40d7-907c-8af4f6d2790f
+
+	measure 'Classe ABC' = VAR c = [Corte A Selecionado] VAR a = MIN ( 'logistica clientes'[% Acumulado Anterior] ) RETURN IF ( HASONEVALUE ( 'logistica clientes'[id_cliente] ), SWITCH ( TRUE (), a < c, "A", a < 0.95, "B", "C" ) )
+		displayFolder: 8. Curva ABC
+		lineageTag: ad2feae5-c7a8-40ee-b217-18f6670047b8
+
+	measure 'Cor Classe ABC' = SWITCH ( [Classe ABC], "A", "#00A888", "B", "#5B6470", "C", "#3A414C" )
+		displayFolder: 7. Cores
+		lineageTag: a0b9002c-a7fd-4a78-8ea6-4fe047aa5705
+
+	measure 'Curva ABC' = MAX ( 'logistica clientes'[% Acumulado] )
+		formatString: 0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 988ab7aa-4a91-4302-8b4a-80a0ff6e978d
+
+	measure 'Linha de Corte' = IF ( NOT ISBLANK ( [Curva ABC] ), [Corte A Selecionado] )
+		formatString: 0%
+		displayFolder: 8. Curva ABC
+		lineageTag: ff6419ac-f7a5-44f1-901e-fd470932180d
+
+	measure 'Caixas da Faixa' = DIVIDE ( SUM ( 'logistica clientes'[Caixas] ), CALCULATE ( SUM ( 'logistica clientes'[Caixas] ), ALL ( 'logistica clientes' ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 38be1aa8-1dba-4a0a-829d-d4bd9b1f9911
+
+	measure 'Cor Faixa ABC' = VAR c = [Corte A Selecionado] VAR a = MIN ( 'logistica clientes'[% Acumulado Anterior] ) RETURN SWITCH ( TRUE (), a < c, "#00A888", a < 0.95, "#5B6470", "#3A414C" )
+		displayFolder: 7. Cores
+		lineageTag: 40b8ed41-4ff1-4546-95df-fb3244be985d
+
+	measure 'Resumo Pareto' = FORMAT ( [% Volume Classe A], "0%" ) & " do volume vem de " & FORMAT ( [Clientes Classe A], "#,0" ) & " clientes (" & FORMAT ( [% Carteira Classe A], "0%" ) & " da carteira)"
+		displayFolder: 5. Textos
+		lineageTag: 37e75e27-e74c-4fa3-a65d-6cf63a5f6db8
+
+	measure '% Acumulado Ocorrências' = VAR v = [Total Ocorrências] VAR t = ADDCOLUMNS ( ALLSELECTED ( 'logistica ocorrencias'[tipo_ocorrencia] ), "@v", [Total Ocorrências] ) RETURN IF ( NOT ISBLANK ( v ), DIVIDE ( SUMX ( FILTER ( t, [@v] >= v ), [@v] ), SUMX ( t, [@v] ) ) )
+		formatString: 0%
+		displayFolder: 8. Curva ABC
+		lineageTag: 3bd33ca7-912d-4a29-9cc4-e47cf9f3ef1e
+
+	measure 'Mês Selecionado' = SELECTEDVALUE ( 'logistica calendario'[Mês/Ano] )
+		displayFolder: 5. Textos
+		lineageTag: 82fcd0f0-0834-4e9a-aee1-3024cdc5a93e
+
+	measure 'Máximo 100%' = 1
+		formatString: 0%
+		displayFolder: 1. Nível de serviço
+		lineageTag: f1940d74-8a8c-4762-9a2c-1bdb9d990591
+
+	measure 'Variação Entregas vs Mês Anterior' = DIVIDE ( [Total Entregas] - [Total Entregas · Mês Anterior], [Total Entregas · Mês Anterior] )
+		formatString: +0%;-0%;0%
+		displayFolder: 6. Comparações
+		lineageTag: 178ebffb-c533-4249-a801-448f42cbc615
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4348b64d-706e-4b52-af7d-1f76e5480472
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Medidas = calculated
+		mode: import
+		source = {0}
+
+	annotation PBI_Id = a028cf42f307432aa143fca58c50ffe3
+

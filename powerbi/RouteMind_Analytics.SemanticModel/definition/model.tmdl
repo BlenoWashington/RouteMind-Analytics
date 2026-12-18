@@ -1,0 +1,28 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["logistica vw_custos_mensais_veiculo","logistica vw_entregas","logistica vw_viagens","logistica calendario","logistica centros_distribuicao","logistica ocorrencias","logistica previsoes_atraso","logistica regioes","logistica clientes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'logistica vw_custos_mensais_veiculo'
+ref table 'logistica vw_entregas'
+ref table 'logistica vw_viagens'
+ref table 'logistica calendario'
+ref table 'logistica centros_distribuicao'
+ref table 'logistica ocorrencias'
+ref table 'logistica previsoes_atraso'
+ref table 'logistica regioes'
+ref table _Medidas
+ref table 'logistica clientes'
+ref table 'Corte Classe A'
+
+ref cultureInfo pt-BR
+

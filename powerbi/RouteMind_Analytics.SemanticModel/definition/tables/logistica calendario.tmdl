@@ -1,0 +1,105 @@
+table 'logistica calendario'
+	lineageTag: 2a15f699-69f2-45f6-8831-0ff82751c56d
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 770dca32-0def-4781-a4fa-3bab6312cd10
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d326d15-bc65-413f-a4f4-7d7ce4472a66
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 78996af1-becb-4c72-add9-39dd5a9c0385
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: 6271621a-3f2c-4d98-9d1c-5a1bfab79655
+		summarizeBy: none
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: string
+		lineageTag: c25b0f2d-8ad4-4743-977f-3214e0b8127f
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_de_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 44fa500b-2e6e-4248-bcd9-1bbf868a7c1a
+		summarizeBy: none
+		sourceColumn: fim_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column feriado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8286ed0f-1118-4f4a-8779-a3e9478f38ad
+		summarizeBy: none
+		sourceColumn: feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano = FORMAT ( 'logistica calendario'[data], "mmm/yy" )
+		dataType: string
+		lineageTag: cae0dbfe-23bc-42c4-bf4c-31fdf32b2a2b
+		summarizeBy: none
+		sortByColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes = 'logistica calendario'[ano] * 100 + 'logistica calendario'[mes]
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e651dc10-3c4c-4fe7-a6cb-0fcb20596ddd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do Mês' = DATE ( 'logistica calendario'[ano], 'logistica calendario'[mes], 1 )
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: d1ac0af4-3d60-4e0d-8b97-a88b7fbb7739
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica calendario' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_calendario = Fonte{[Schema="logistica",Item="calendario"]}[Data]
+				in
+				    logistica_calendario
+
+	annotation PBI_ResultType = Table
+

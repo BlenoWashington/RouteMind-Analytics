@@ -1,6 +1,15 @@
 {
   "name": "RouteMind Analytics",
-  "dataColors": ["#00897B", "#f47230", "#257de0", "#f2a600", "#6a4ce2", "#ee7fac", "#008a17", "#ec4647"],
+  "dataColors": [
+    "#00897B",
+    "#f47230",
+    "#257de0",
+    "#f2a600",
+    "#6a4ce2",
+    "#ee7fac",
+    "#008a17",
+    "#ec4647"
+  ],
   "background": "#FFFFFF",
   "foreground": "#2B2D42",
   "tableAccent": "#00897B",
@@ -11,17 +20,69 @@
   "center": "#8DA9C4",
   "minimum": "#E8EEF4",
   "textClasses": {
-    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
-    "title":   { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#2B2D42" },
-    "header":  { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#2B2D42" },
-    "label":   { "fontSize": 10, "fontFace": "Segoe UI", "color": "#6B7280" }
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B2545"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2B2D42"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2B2D42"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#6B7280"
+    }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
-        "border": [{ "show": true, "color": { "solid": { "color": "#E5E7EB" } }, "radius": 8 }],
-        "dropShadow": [{ "show": false }]
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#0B2545"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F8"
+              }
+            }
+          }
+        ]
       }
     }
   }

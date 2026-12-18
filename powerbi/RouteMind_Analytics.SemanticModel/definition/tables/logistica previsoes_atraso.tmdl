@@ -1,0 +1,77 @@
+table 'logistica previsoes_atraso'
+	lineageTag: 0448310c-941c-4e50-9207-96083c9119bf
+
+	column id_previsao
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac29f64f-ec29-48fd-9001-de90a417a881
+		summarizeBy: none
+		sourceColumn: id_previsao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_entrega
+		dataType: int64
+		formatString: 0
+		lineageTag: ad052438-0714-46c6-989b-c61f9cef39e6
+		summarizeBy: none
+		sourceColumn: id_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_previsao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cb55ad9f-c926-4e89-b576-29953b2a5124
+		summarizeBy: none
+		sourceColumn: data_previsao
+
+		annotation SummarizationSetBy = Automatic
+
+	column probabilidade_atraso
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8ac767c9-59e8-4d5e-945e-8705afc2513a
+		summarizeBy: none
+		sourceColumn: probabilidade_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classe_risco
+		dataType: string
+		lineageTag: 5623a58f-e9a7-4bce-95e2-7498ee2cbfb9
+		summarizeBy: none
+		sourceColumn: classe_risco
+
+		annotation SummarizationSetBy = Automatic
+
+	column modelo
+		dataType: string
+		lineageTag: 42bd9d62-3e8c-441c-9c0b-b602cdec0223
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_real
+		dataType: string
+		lineageTag: bfcd7dce-4b83-44a4-8cfa-c81e1af19442
+		summarizeBy: none
+		sourceColumn: status_real
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica previsoes_atraso' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_previsoes_atraso = Fonte{[Schema="logistica",Item="previsoes_atraso"]}[Data]
+				in
+				    logistica_previsoes_atraso
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,18 @@
+table 'Corte Classe A'
+	lineageTag: f7fd70d2-b0f4-4d52-a317-c5b56494d21c
+
+	column 'Corte A'
+		dataType: double
+		formatString: 0%
+		lineageTag: 0720c975-25c3-4bda-bcfc-50c9df1d645d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Corte Classe A' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 60, 90, 5 ), "Value", DIVIDE ( [Value], 100 ) )
+
+	annotation PBI_Id = 586086417cd34ff188405095536bf5b4
+

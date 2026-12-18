@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "f9bfb15f6dd4a146159c",
+    "p2Custos",
+    "p3Desempenho",
+    "p4Preditiva",
+    "p5Causas",
+    "p6CurvaABC",
+    "ttDetalhe",
+    "ttMeta"
+  ],
+  "activePageName": "f9bfb15f6dd4a146159c"
+}

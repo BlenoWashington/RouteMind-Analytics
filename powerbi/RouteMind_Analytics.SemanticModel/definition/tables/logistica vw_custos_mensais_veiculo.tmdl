@@ -1,0 +1,110 @@
+table 'logistica vw_custos_mensais_veiculo'
+	lineageTag: 273ba1ee-458f-4d02-9837-af3d8a632176
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61de9b7f-959f-48eb-be9f-ddc352267699
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_veiculo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d35ad2d8-ca85-4767-8dfb-ad5ece6fdc7b
+		summarizeBy: none
+		sourceColumn: id_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column placa
+		dataType: string
+		lineageTag: d449eb17-ed77-4e6d-bbe3-b108ceb153c7
+		summarizeBy: none
+		sourceColumn: placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_veiculo
+		dataType: string
+		lineageTag: 3d72ab3b-51dc-4586-9081-34540c7e080e
+		summarizeBy: none
+		sourceColumn: tipo_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cd_base
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f351898-b81f-4e22-81aa-804d70640ec0
+		summarizeBy: none
+		sourceColumn: id_cd_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column viagens
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d137d15-4dd0-49d8-8bbc-f39fbe51bbfd
+		summarizeBy: sum
+		sourceColumn: viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		lineageTag: 4870f714-e8a5-4ddf-a8ca-e398e1673f26
+		summarizeBy: sum
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_variavel
+		dataType: double
+		lineageTag: bf7fd91f-ad0f-4f67-80a6-bcd03a2f790e
+		summarizeBy: sum
+		sourceColumn: custo_variavel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_fixo
+		dataType: double
+		lineageTag: 2c35f22f-6e97-4510-ae3d-af1dd8738707
+		summarizeBy: sum
+		sourceColumn: custo_fixo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column depreciacao
+		dataType: double
+		lineageTag: 67def8b8-6661-4854-b972-0744fd9ebc6c
+		summarizeBy: sum
+		sourceColumn: depreciacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'logistica vw_custos_mensais_veiculo' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_vw_custos_mensais_veiculo = Fonte{[Schema="logistica",Item="vw_custos_mensais_veiculo"]}[Data]
+				in
+				    logistica_vw_custos_mensais_veiculo
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,209 @@
+table 'logistica vw_viagens'
+	lineageTag: 687f89d1-708a-455c-a848-5ce36463cb50
+
+	column id_viagem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1ad7b38-d407-487e-978a-1bebe0fa04d4
+		summarizeBy: none
+		sourceColumn: id_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_viagem
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 772d10fd-5c9d-4f21-bf8a-9e3de473a209
+		summarizeBy: none
+		sourceColumn: data_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_cd
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47348a71-bff0-4552-bc75-07cac0a9c015
+		summarizeBy: none
+		sourceColumn: id_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_cd
+		dataType: string
+		lineageTag: 465eaea2-e8f8-4e71-8bdd-22972449a80f
+		summarizeBy: none
+		sourceColumn: nome_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_veiculo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a61bb2aa-5d9f-4af6-a9c4-26d1dea0bfcc
+		summarizeBy: none
+		sourceColumn: id_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column placa
+		dataType: string
+		lineageTag: 4ad4f027-6ce2-4eb2-8791-cb81d96301f3
+		summarizeBy: none
+		sourceColumn: placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_veiculo
+		dataType: string
+		lineageTag: 59ddcef3-d654-4c43-bc2c-5d97315e656c
+		summarizeBy: none
+		sourceColumn: tipo_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_motorista
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0aca46ff-2a3b-4e79-9eea-edff398845f5
+		summarizeBy: none
+		sourceColumn: id_motorista
+
+		annotation SummarizationSetBy = Automatic
+
+	column km_previsto
+		dataType: double
+		lineageTag: 4cb6eedd-9661-4850-b3df-3b6489399279
+		summarizeBy: sum
+		sourceColumn: km_previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column km_realizado
+		dataType: double
+		lineageTag: ec07d527-9c25-414a-8e91-831f6e22f80e
+		summarizeBy: sum
+		sourceColumn: km_realizado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column km_estimado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 289d6855-468b-477d-ba2d-610de5a2df9e
+		summarizeBy: none
+		sourceColumn: km_estimado
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_na_rota
+		dataType: int64
+		formatString: 0
+		lineageTag: 31fe8ec6-fd92-44ea-b992-308aaf7e7099
+		summarizeBy: sum
+		sourceColumn: entregas_na_rota
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		lineageTag: f8633537-0b49-4b6c-8bb0-5d587a26fb34
+		summarizeBy: sum
+		sourceColumn: peso_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_m3
+		dataType: double
+		lineageTag: 894ce752-771e-4399-9ca3-f4734249e496
+		summarizeBy: sum
+		sourceColumn: volume_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taxa_ocupacao
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0670430e-9623-4d13-9544-363527cc8733
+		summarizeBy: none
+		sourceColumn: taxa_ocupacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_variavel
+		dataType: double
+		lineageTag: 5f66ec6b-42ae-4c7f-b1c3-bb4588d171be
+		summarizeBy: sum
+		sourceColumn: custo_variavel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_variavel_por_km
+		dataType: double
+		lineageTag: 5c7be28a-9202-4946-baa6-5f02d21916a1
+		summarizeBy: sum
+		sourceColumn: custo_variavel_por_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column atraso_saida_min
+		dataType: double
+		lineageTag: 42dce8af-84f0-481c-bf2c-a4df17d1dc98
+		summarizeBy: sum
+		sourceColumn: atraso_saida_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column duracao_horas
+		dataType: double
+		lineageTag: 715993f3-5082-420f-8d43-6ac4cb267053
+		summarizeBy: sum
+		sourceColumn: duracao_horas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column otd_viagem
+		dataType: double
+		lineageTag: f8757242-b511-4cd5-a9c1-6d263898ce93
+		summarizeBy: sum
+		sourceColumn: otd_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'logistica vw_viagens' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_vw_viagens = Fonte{[Schema="logistica",Item="vw_viagens"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(logistica_vw_viagens, each [data_viagem] < #date(2026, 12, 1))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

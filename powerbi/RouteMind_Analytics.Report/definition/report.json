@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "tema_routemind_dark.json",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "tema_routemind_dark.json",
+          "path": "tema_routemind_dark.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "fundo_pagina_1.png",
+          "path": "fundo_pagina_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_pagina_2.png",
+          "path": "fundo_pagina_2.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_pagina_3.png",
+          "path": "fundo_pagina_3.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_pagina_4.png",
+          "path": "fundo_pagina_4.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_pagina_5.png",
+          "path": "fundo_pagina_5.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_pagina_6.png",
+          "path": "fundo_pagina_6.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_ttDetalhe.png",
+          "path": "fundo_ttDetalhe.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_ttMeta.png",
+          "path": "fundo_ttMeta.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

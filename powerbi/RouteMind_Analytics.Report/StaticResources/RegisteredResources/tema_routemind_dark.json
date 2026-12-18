@@ -1,0 +1,247 @@
+{
+  "name": "RouteMind Grafite",
+  "dataColors": [
+    "#00A888",
+    "#8A93A0",
+    "#5B6470",
+    "#3FD3B3",
+    "#F5A524",
+    "#3A414C",
+    "#E5484D"
+  ],
+  "background": "#1F242B",
+  "foreground": "#E9ECEF",
+  "tableAccent": "#00A888",
+  "good": "#00A888",
+  "neutral": "#F5A524",
+  "bad": "#E5484D",
+  "maximum": "#00A888",
+  "center": "#5B6470",
+  "minimum": "#3A414C",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9ECEF"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9ECEF"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9ECEF"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#9AA3AE"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#303640"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            }
+          }
+        ],
+        "visualTooltip": [
+          {
+            "background": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#15181D"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            }
+          }
+        ],
+        "date": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            }
+          }
+        ],
+        "numericInputStyle": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9AA3AE"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1F242B"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#262C34"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kpi": {
+      "*": {
+        "indicator": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9ECEF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

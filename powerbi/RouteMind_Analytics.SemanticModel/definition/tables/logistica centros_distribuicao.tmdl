@@ -1,0 +1,67 @@
+table 'logistica centros_distribuicao'
+	lineageTag: 84b4591e-fb15-4202-a893-0678d0fb505d
+
+	column id_cd
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a5557db-fb3d-47ba-bbf3-3ff8a54c938c
+		summarizeBy: none
+		sourceColumn: id_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_cd
+		dataType: string
+		lineageTag: 57d06aba-5e0d-4931-8c2f-c85c28446bdd
+		summarizeBy: none
+		sourceColumn: nome_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 6ae7d9a3-3265-4e61-a1a7-8d806ced8ddd
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 09196064-b1ca-40a3-8ccc-ab3b190ac998
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_regiao
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec4d179-4032-46e2-90e1-b524827733d4
+		summarizeBy: none
+		sourceColumn: id_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacidade_pallets
+		dataType: int64
+		formatString: 0
+		lineageTag: f8a03d58-faf3-4b64-896a-e00a6f83bd61
+		summarizeBy: sum
+		sourceColumn: capacidade_pallets
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica centros_distribuicao' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_centros_distribuicao = Fonte{[Schema="logistica",Item="centros_distribuicao"]}[Data]
+				in
+				    logistica_centros_distribuicao
+
+	annotation PBI_ResultType = Table
+

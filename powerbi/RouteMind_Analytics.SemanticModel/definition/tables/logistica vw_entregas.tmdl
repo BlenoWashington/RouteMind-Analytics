@@ -1,0 +1,329 @@
+table 'logistica vw_entregas'
+	lineageTag: ee76074f-db39-4e6d-9f7a-f6c55a4a1443
+
+	column id_entrega
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a221399d-6aae-4b31-a7b9-85cac9c615b3
+		summarizeBy: none
+		sourceColumn: id_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_pedido
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d54821fd-01d9-4456-866b-0a27bb922557
+		summarizeBy: none
+		sourceColumn: id_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_viagem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9fe56d4-74e6-4d5d-850f-daa7843a5003
+		summarizeBy: none
+		sourceColumn: id_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0da3ebc5-9644-4e9d-a24d-5b78e20df038
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cd
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 759e33dc-c92e-4ada-8333-239eeb8b0f53
+		summarizeBy: none
+		sourceColumn: id_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_cd
+		dataType: string
+		lineageTag: c5a63040-c000-42d8-8abf-daeb0c8c71ec
+		summarizeBy: none
+		sourceColumn: nome_cd
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_regiao
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 999e8f99-4ba6-411f-805d-70f5e17caf16
+		summarizeBy: none
+		sourceColumn: id_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_regiao
+		dataType: string
+		lineageTag: f91008e7-cb94-4c55-b778-09d175df2187
+		summarizeBy: none
+		sourceColumn: nome_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 1b0e3f04-cd78-4e3c-b8ab-d48f1dc5544e
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: 4f20e9bf-fe5f-4d47-bc9e-17775756301a
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd63fa65-2546-470f-9c43-06be0f3f4067
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_prometida
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0ddc134-9e1a-4811-aa28-7c78e4f0dfa1
+		summarizeBy: none
+		sourceColumn: data_prometida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_viagem
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8c4d472-5454-4d1a-9f53-ec9528043350
+		summarizeBy: none
+		sourceColumn: data_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_hora_prevista
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 58aac5d4-7d87-42fe-8511-80e277a45d2b
+		summarizeBy: none
+		sourceColumn: data_hora_prevista
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_hora_chegada
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bf11d74e-ce3c-4957-abd2-b34c5b5f5da2
+		summarizeBy: none
+		sourceColumn: data_hora_chegada
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_entrega
+		dataType: string
+		lineageTag: fd1f8e89-6088-44cd-bee0-070f9b916bfe
+		summarizeBy: none
+		sourceColumn: status_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequencia_parada
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e526124-4062-4c37-ab4f-9ac808891e6c
+		summarizeBy: sum
+		sourceColumn: sequencia_parada
+
+		annotation SummarizationSetBy = Automatic
+
+	column distancia_cd_km
+		dataType: double
+		lineageTag: 0eefc25e-59e5-4a49-8ab4-f3d0b91c7e2d
+		summarizeBy: sum
+		sourceColumn: distancia_cd_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtd_pedida
+		dataType: int64
+		formatString: 0
+		lineageTag: a55c5142-46ea-4917-bfb0-b3ca32203048
+		summarizeBy: sum
+		sourceColumn: qtd_pedida
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade_entregue
+		dataType: int64
+		formatString: 0
+		lineageTag: 44b5e56f-c4ba-456c-8032-1823994bfa1c
+		summarizeBy: sum
+		sourceColumn: quantidade_entregue
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		lineageTag: 93def2f0-43b6-413a-8ce4-d5f0beccca93
+		summarizeBy: sum
+		sourceColumn: peso_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_m3
+		dataType: double
+		lineageTag: 4eacf02d-4801-43da-9c42-c71ffc28056a
+		summarizeBy: sum
+		sourceColumn: volume_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_otd
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3deeafb-cee8-4ada-b265-b0067205e3e2
+		summarizeBy: none
+		sourceColumn: flag_otd
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_otif
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 834dba19-bb78-4a04-a803-affb7db32c05
+		summarizeBy: none
+		sourceColumn: flag_otif
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_sucesso
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee44f465-b5a2-453c-83d1-9da228b4ee6d
+		summarizeBy: none
+		sourceColumn: flag_sucesso
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_ocorrencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 951e6620-b473-4d63-8bc6-7a074a3c5f38
+		summarizeBy: none
+		sourceColumn: flag_ocorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_ocorrencias
+		dataType: int64
+		formatString: 0
+		lineageTag: 75fa9474-0fd8-43a3-a9fc-2d4418208863
+		summarizeBy: sum
+		sourceColumn: qtd_ocorrencias
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: a21e8ab9-447c-4a5e-8508-6a7d5569be3f
+		summarizeBy: sum
+		sourceColumn: dias_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_horas
+		dataType: double
+		lineageTag: 9dcb8021-5b0a-4c7a-938b-591acc0ecadf
+		summarizeBy: sum
+		sourceColumn: lead_time_horas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column horas_transporte
+		dataType: double
+		lineageTag: 5b947e1b-a004-4570-a9bf-752e610a1175
+		summarizeBy: sum
+		sourceColumn: horas_transporte
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Situação = IF ( 'logistica vw_entregas'[flag_otd] = 1, "No prazo", "Atrasada" )
+		dataType: string
+		lineageTag: cf86f291-ab47-46ca-90e0-386cfe569d7f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa de Distância' = SWITCH ( TRUE (), 'logistica vw_entregas'[distancia_cd_km] < 50, "1. Até 50 km", 'logistica vw_entregas'[distancia_cd_km] < 200, "2. 50 a 200 km", 'logistica vw_entregas'[distancia_cd_km] < 500, "3. 200 a 500 km", "4. Acima de 500 km" )
+		dataType: string
+		lineageTag: 8c6a8478-960f-43af-a1b6-8e350faf012e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posição na Rota' = SWITCH ( TRUE (), 'logistica vw_entregas'[sequencia_parada] <= 2, "1. 1ª ou 2ª parada", 'logistica vw_entregas'[sequencia_parada] <= 4, "2. 3ª ou 4ª parada", "3. 5ª parada ou mais" )
+		dataType: string
+		lineageTag: b20b5f3e-6cbe-4003-8403-c4089c95c896
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana' = FORMAT ( 'logistica vw_entregas'[data_prometida], "dddd" )
+		dataType: string
+		lineageTag: a825d6fd-0e40-4390-9131-20627ec82451
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'logistica vw_entregas' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "routemind"),
+				    logistica_vw_entregas = Fonte{[Schema="logistica",Item="vw_entregas"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(logistica_vw_entregas, each [data_prometida] < #date(2026, 12, 1))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

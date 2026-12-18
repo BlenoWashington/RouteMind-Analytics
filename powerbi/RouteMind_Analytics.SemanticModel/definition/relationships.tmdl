@@ -1,0 +1,40 @@
+relationship 42e2dcc9-7322-4b5f-8425-5a24e3497984
+	fromColumn: 'logistica vw_entregas'.data_prometida
+	toColumn: 'logistica calendario'.data
+
+relationship 9590ee15-8777-4e21-b883-3ae3e5043a6b
+	fromColumn: 'logistica vw_viagens'.data_viagem
+	toColumn: 'logistica calendario'.data
+
+relationship 1655ce53-b64a-402e-a37b-a4eb71791e54
+	fromColumn: 'logistica vw_custos_mensais_veiculo'.mes
+	toColumn: 'logistica calendario'.data
+
+relationship f24ee0b6-729d-42ba-9ca1-79e391ea856c
+	fromColumn: 'logistica vw_entregas'.id_cd
+	toColumn: 'logistica centros_distribuicao'.id_cd
+
+relationship a1c545af-b2a6-411b-b269-e7e61ff84bb4
+	fromColumn: 'logistica vw_viagens'.id_cd
+	toColumn: 'logistica centros_distribuicao'.id_cd
+
+relationship 338fc9c3-1607-4a54-aa33-64611670ed28
+	fromColumn: 'logistica vw_custos_mensais_veiculo'.id_cd_base
+	toColumn: 'logistica centros_distribuicao'.id_cd
+
+relationship 6b7fc05a-5004-4c2c-b63f-05c3de355cc0
+	fromColumn: 'logistica vw_entregas'.id_regiao
+	toColumn: 'logistica regioes'.id_regiao
+
+relationship c410eea5-81c8-4d61-9b0d-40956d149585
+	fromColumn: 'logistica ocorrencias'.id_entrega
+	toColumn: 'logistica vw_entregas'.id_entrega
+
+relationship da3f61f0-89e2-452a-9f9b-09ee94bb4b6f
+	fromColumn: 'logistica previsoes_atraso'.id_entrega
+	toColumn: 'logistica vw_entregas'.id_entrega
+
+relationship f6aaa4fa-c890-4fa5-be76-9469c6af9778
+	fromColumn: 'logistica vw_entregas'.id_cliente
+	toColumn: 'logistica clientes'.id_cliente
+
